@@ -1,0 +1,62 @@
+<div>
+  <div class="panel" style="background: rgba(30, 41, 59, 0.45); max-width: 600px; margin: 0 auto;">
+    <div class="panel-header">
+      <h2>🛒 Formulir Pemesanan Baru</h2>
+    </div>
+    
+    <div v-if="formError" class="badge badge-danger" style="margin-bottom: 1rem; width: 100%; border-radius: 8px; justify-content: center; padding: 0.6rem;">
+      ⚠️ {{ formError }}
+    </div>
+
+    <!-- Inputs -->
+    <div class="form-group">
+      <label>NIM Mahasiswa</label>
+      <input type="text" v-model="form.nim" class="form-control" placeholder="Masukkan 9 digit NIM (e.g. 123456789)" @keyup.enter="submitForm">
+    </div>
+
+    <div class="form-group">
+      <label>Nama Mahasiswa</label>
+      <input type="text" v-model="form.nama" class="form-control" placeholder="Masukkan nama lengkap..." @keyup.enter="submitForm">
+    </div>
+
+    <div class="form-group">
+      <label>Ekspedisi Pengiriman</label>
+      <select v-model="form.selectedEkspedisi" class="form-control">
+        <option value="">-- Pilih Ekspedisi --</option>
+        <!-- In dataBahanAjar.json it has pengirimanList -->
+        <option v-for="eksp in ekspedisi" :key="eksp.kode" :value="eksp.nama">{{ eksp.nama }}</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Tanggal Kirim (Opsional, Default Hari Ini)</label>
+      <input type="date" v-model="form.tanggalKirim" class="form-control">
+    </div>
+
+    <div class="form-group">
+      <label>Paket Bahan Ajar</label>
+      <select v-model="form.selectedPaketCode" class="form-control">
+        <option value="">-- Pilih Paket Buku --</option>
+        <option v-for="p in paket" :key="p.kode" :value="p.kode">{{ p.kode }} - {{ p.nama }}</option>
+      </select>
+      
+      <!-- After selecting package, show details below -->
+      <div v-if="selectedPaketDetails" class="package-preview">
+        <div class="package-preview-title">Inklusi Buku Paket</div>
+        <ul class="package-preview-list">
+          <li v-for="buku in selectedPaketDetails.isi" :key="buku">
+            Kode Buku: <strong>{{ buku }}</strong>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+      <div>
+        <span class="detail-label" style="display: block; margin-bottom: 0.2rem;">Total Biaya Buku</span>
+        <span style="font-size: 1.5rem; font-weight: 700; color: var(--success);">{{ totalHarga | currency }}</span>
+      </div>
+      <button class="btn-primary" style="padding: 0.8rem 2rem; font-size: 1rem;" @click="submitForm">Buat Pesanan DO</button>
+    </div>
+  </div>
+</div>
