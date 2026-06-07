@@ -1,0 +1,10 @@
+# Raw UT files to ignore as per prompt
+dataBahanAjar.json
+STSI4209 Soal Tugas 3.pdf
+
+# Dependencies
+node_modules/
+
+# System Files
+.DS_Store
+Thumbs.db
