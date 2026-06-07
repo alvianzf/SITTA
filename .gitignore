@@ -1,6 +1,9 @@
-# Raw UT files to ignore as per prompt
-dataBahanAjar.json
-STSI4209 Soal Tugas 3.pdf
+# Ignore root-level raw files
+/dataBahanAjar.json
+/STSI4209 Soal Tugas 3.pdf
+
+# Ignore the video script
+/video-script.md
 
 # Dependencies
 node_modules/
