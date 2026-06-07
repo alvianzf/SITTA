@@ -73,11 +73,7 @@ Vue.component('ba-stock-table', {
     }
   },
   watch: {
-    filterUpbjj(newVal) {
-      if (!newVal) {
-        this.filterCategory = '';
-      }
-    }
+    // LIVE CODING: Tulis watcher filterUpbjj di sini
   },
   methods: {
     editItem(item) {

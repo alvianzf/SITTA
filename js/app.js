@@ -1,17 +1,4 @@
-Vue.filter('currency', function (value) {
-  if (value === undefined || value === null) return '';
-  return new Intl.NumberFormat('id-ID', {
-    style: 'currency',
-    currency: 'IDR',
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0
-  }).format(value);
-});
-
-Vue.filter('satuan', function (value) {
-  if (value === undefined || value === null) return '';
-  return `${value} buah`;
-});
+// LIVE CODING: Tulis Vue.filter('currency') dan Vue.filter('satuan') di sini
 
 new Vue({
   el: '#app',
