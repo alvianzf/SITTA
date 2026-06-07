@@ -15,9 +15,6 @@ Vue.component('do-tracking', {
     };
   },
   computed: {
-    /**
-     * Filter tracking DOs matching query.
-     */
     searchResults() {
       const q = this.searchQuery.trim().toLowerCase();
       if (!q) return [];
@@ -28,9 +25,6 @@ Vue.component('do-tracking', {
     }
   },
   watch: {
-    /**
-     * Watch search query. Reset active preview if query is completely cleared.
-     */
     searchQuery(newVal) {
       if (!newVal.trim()) {
         this.selectedDo = null;
@@ -38,42 +32,28 @@ Vue.component('do-tracking', {
     }
   },
   methods: {
-    /**
-     * Select a specific DO to show detail tracking logs.
-     */
     selectDo(item) {
       this.selectedDo = item;
       this.progressError = '';
     },
 
-    /**
-     * Submit search via Enter key. Auto-selects if there is exactly one match.
-     */
     submitSearch() {
       const results = this.searchResults;
       if (results.length === 1) {
         this.selectDo(results[0]);
       } else if (results.length > 1) {
-        // If there are multiple, don't auto-select, just let user click.
         this.selectedDo = null;
       } else {
         this.selectedDo = null;
       }
     },
 
-    /**
-     * Resets search via Esc key.
-     */
     clearSearch() {
       this.searchQuery = '';
       this.selectedDo = null;
       this.progressError = '';
     },
 
-    /**
-     * Formats Indonesian Date.
-     * Example: "2025-08-25" -> "25 Agustus 2025"
-     */
     formatIndoDate(dateStr) {
       if (!dateStr) return '';
       const parts = dateStr.split('-');
@@ -91,9 +71,6 @@ Vue.component('do-tracking', {
       return `${day} ${months[monthIndex]} ${year}`;
     },
 
-    /**
-     * Add shipping progress logs with Indonesian local timestamp.
-     */
     addProgress() {
       this.progressError = '';
       if (!this.newProgressDesc.trim()) {
@@ -113,13 +90,11 @@ Vue.component('do-tracking', {
 
       const timeStamp = `${year}-${month}-${date} ${hours}:${minutes}:${seconds}`;
 
-      // Push history
       this.selectedDo.perjalanan.unshift({
         waktu: timeStamp,
         keterangan: this.newProgressDesc.trim()
       });
 
-      // Update status if it's the latest
       if (this.newProgressDesc.toLowerCase().includes('diterima') || this.newProgressDesc.toLowerCase().includes('selesai')) {
         this.selectedDo.status = 'Diterima / Selesai';
       } else {

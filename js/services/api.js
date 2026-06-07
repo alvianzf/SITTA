@@ -1,5 +1,4 @@
 const ApiService = {
-  // Fallback dummy data in case fetch fails due to CORS (e.g. opened via file:// protocol)
   fallbackData: {
     "upbjjList": [
       "Jakarta",
@@ -110,11 +109,6 @@ const ApiService = {
     ]
   },
 
-  /**
-   * Loads project dummy data.
-   * Tries to fetch data/dataBahanAjar.json, falls back to static object on failure.
-   * @returns {Promise<Object>}
-   */
   async fetchData() {
     try {
       const response = await fetch('data/dataBahanAjar.json');
@@ -123,7 +117,6 @@ const ApiService = {
       }
       const data = await response.json();
       
-      // Normalize tracking data array of objects to array of items with 'id'
       if (data.tracking && Array.isArray(data.tracking)) {
         data.tracking = data.tracking.map((item, index) => {
           const keys = Object.keys(item);
@@ -142,7 +135,7 @@ const ApiService = {
       
       return data;
     } catch (error) {
-      console.warn("ApiService: Fetch failed, using fallback static data due to protocol restrictions (e.g. file:// CORS block):", error);
+      console.warn("ApiService: Fetch failed, using fallback static data due to protocol restrictions:", error);
       return JSON.parse(JSON.stringify(this.fallbackData));
     }
   }

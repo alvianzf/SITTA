@@ -11,10 +11,6 @@ Vue.component('app-modal', {
     };
   },
   methods: {
-    /**
-     * Open the modal with custom options.
-     * @param {Object} options 
-     */
     open(options = {}) {
       this.title = options.title || 'Modal';
       this.confirmText = options.confirmText || 'Konfirmasi';

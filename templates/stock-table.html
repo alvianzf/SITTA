@@ -1,5 +1,4 @@
 <div>
-  <!-- Formulir Kecil untuk Input/Edit Data -->
   <div class="panel" style="margin-bottom: 2rem; background: rgba(30, 41, 59, 0.45);">
     <div class="panel-header">
       <h2>{{ isEditMode ? '✏️ Edit Stok Bahan Ajar' : '➕ Tambah Stok Bahan Ajar' }}</h2>
@@ -10,7 +9,6 @@
       ⚠️ {{ formError }}
     </div>
 
-    <!-- Keyup.enter triggers submitForm natively -->
     <div class="filters-bar" style="grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); padding: 0; background: transparent; border: none; margin-bottom: 0;">
       <div class="form-group">
         <label>Kode MK</label>
@@ -64,7 +62,6 @@
     </div>
   </div>
 
-  <!-- Filters & Sorting Bar -->
   <div class="filters-bar">
     <div class="form-group">
       <label>Filter UT-Daerah (UPBJJ)</label>
@@ -74,7 +71,6 @@
       </select>
     </div>
 
-    <!-- Dependent Filter Option: Only shows if UT-Daerah is selected -->
     <div class="form-group" v-if="filterUpbjj">
       <label>Filter Kategori</label>
       <select v-model="filterCategory" class="form-control">
@@ -103,7 +99,7 @@
     <div class="form-group">
       <label class="checkbox-group">
         <input type="checkbox" v-model="filterReorder">
-        Butuh Reorder (qty < safety)
+        Butuh Reorder (qty &lt; safety)
       </label>
     </div>
 
@@ -112,7 +108,6 @@
     </div>
   </div>
 
-  <!-- Daftar Tabel Stok -->
   <div class="table-wrapper">
     <table>
       <thead>
@@ -136,12 +131,10 @@
           <td>{{ item.kategori }}</td>
           <td>{{ item.upbjj }}</td>
           <td><code>{{ item.lokasiRak }}</code></td>
-          <!-- Applying custom filters -->
           <td>{{ item.harga | currency }}</td>
           <td>{{ item.qty | satuan }}</td>
           <td>{{ item.safety | satuan }}</td>
           <td>
-            <!-- Hover status badge containing the notes -->
             <status-badge :qty="item.qty" :safety="item.safety" :catatan="item.catatanHTML"></status-badge>
           </td>
           <td>

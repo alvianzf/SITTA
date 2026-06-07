@@ -17,32 +17,22 @@ Vue.component('order-form', {
         nama: '',
         selectedEkspedisi: '',
         selectedPaketCode: '',
-        tanggalKirim: '' // If empty, will use today
+        tanggalKirim: ''
       },
       formError: ''
     };
   },
   computed: {
-    /**
-     * Compute active package detail information.
-     */
     selectedPaketDetails() {
       if (!this.form.selectedPaketCode) return null;
       return this.paket.find(p => p.kode === this.form.selectedPaketCode);
     },
 
-    /**
-     * Get price from active package.
-     */
     totalHarga() {
       return this.selectedPaketDetails ? this.selectedPaketDetails.harga : 0;
     }
   },
   watch: {
-    /**
-     * Watch selected package code.
-     * Log details or clear errors.
-     */
     'form.selectedPaketCode'(newVal) {
       if (newVal) {
         this.formError = '';
@@ -50,13 +40,9 @@ Vue.component('order-form', {
     }
   },
   methods: {
-    /**
-     * Submit order form and trigger creation.
-     */
     submitForm() {
       this.formError = '';
 
-      // Simple validations
       if (!this.form.nim.trim()) {
         this.formError = 'NIM wajib diisi!';
         return;
@@ -74,7 +60,6 @@ Vue.component('order-form', {
         return;
       }
 
-      // Generate date if not manual
       let dateVal = this.form.tanggalKirim.trim();
       const now = new Date();
       const pad = (num) => String(num).padStart(2, '0');
@@ -91,7 +76,6 @@ Vue.component('order-form', {
       const seconds = pad(now.getSeconds());
       const timeStamp = `${dateVal} ${hours}:${minutes}:${seconds}`;
 
-      // Create DO object
       const newDO = {
         nim: this.form.nim.trim(),
         nama: this.form.nama.trim(),
@@ -108,10 +92,7 @@ Vue.component('order-form', {
         ]
       };
 
-      // Emit to root app
       this.$emit('created', newDO);
-
-      // Reset
       this.resetForm();
     },
 

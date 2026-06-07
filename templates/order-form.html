@@ -8,7 +8,6 @@
       ⚠️ {{ formError }}
     </div>
 
-    <!-- Inputs -->
     <div class="form-group">
       <label>NIM Mahasiswa</label>
       <input type="text" v-model="form.nim" class="form-control" placeholder="Masukkan 9 digit NIM (e.g. 123456789)" @keyup.enter="submitForm">
@@ -23,7 +22,6 @@
       <label>Ekspedisi Pengiriman</label>
       <select v-model="form.selectedEkspedisi" class="form-control">
         <option value="">-- Pilih Ekspedisi --</option>
-        <!-- In dataBahanAjar.json it has pengirimanList -->
         <option v-for="eksp in ekspedisi" :key="eksp.kode" :value="eksp.nama">{{ eksp.nama }}</option>
       </select>
     </div>
@@ -40,7 +38,6 @@
         <option v-for="p in paket" :key="p.kode" :value="p.kode">{{ p.kode }} - {{ p.nama }}</option>
       </select>
       
-      <!-- After selecting package, show details below -->
       <div v-if="selectedPaketDetails" class="package-preview">
         <div class="package-preview-title">Inklusi Buku Paket</div>
         <ul class="package-preview-list">

@@ -14,7 +14,6 @@
       <p>Sistem Pengorganisasian, Pemesanan, dan Distribusi Bahan Ajar Universitas Terbuka</p>
     </header>
 
-    <!-- Tab Navigation Bar -->
     <nav class="tab-navigation">
       <button 
         class="btn-tab" 
@@ -39,8 +38,6 @@
       </button>
     </nav>
 
-    <!-- Main Content Panels -->
-    <!-- Tab 1: Stock Table -->
     <section v-show="currentTab === 'stok'">
       <ba-stock-table 
         :items="state.stok" 
@@ -52,7 +49,6 @@
       ></ba-stock-table>
     </section>
 
-    <!-- Tab 2: DO Tracking -->
     <section v-show="currentTab === 'tracking'">
       <do-tracking 
         ref="trackingTab"
@@ -60,7 +56,6 @@
       ></do-tracking>
     </section>
 
-    <!-- Tab 3: Order Form -->
     <section v-show="currentTab === 'order'">
       <order-form 
         :paket="state.paket"
@@ -69,7 +64,6 @@
       ></order-form>
     </section>
 
-    <!-- Delete Confirmation Modal (app-modal) -->
     <app-modal ref="deleteModal">
       <div v-if="selectedDeleteItem" style="text-align: center; padding: 1rem 0;">
         <p style="font-size: 1.1rem; margin-bottom: 0.5rem;">Apakah Anda yakin ingin menghapus bahan ajar berikut?</p>
@@ -82,9 +76,6 @@
 
   </div>
 
-  <!-- ==================== VUE TEMPLATES ==================== -->
-  
-  <!-- Template for status-badge component -->
   <template id="tpl-badge">
     <div class="status-container">
       <span v-if="qty === 0" class="badge badge-danger">
@@ -100,7 +91,6 @@
     </div>
   </template>
 
-  <!-- Template for app-modal component -->
   <template id="tpl-modal">
     <div v-if="isOpen" class="modal-overlay" @click.self="close">
       <div class="modal-content">
@@ -119,10 +109,8 @@
     </div>
   </template>
 
-  <!-- Template for ba-stock-table component -->
   <template id="tpl-stock">
     <div>
-      <!-- Formulir Kecil untuk Input/Edit Data -->
       <div class="panel" style="margin-bottom: 2rem; background: rgba(30, 41, 59, 0.45);">
         <div class="panel-header">
           <h2>{{ isEditMode ? '✏️ Edit Stok Bahan Ajar' : '➕ Tambah Stok Bahan Ajar' }}</h2>
@@ -186,7 +174,6 @@
         </div>
       </div>
 
-      <!-- Filters & Sorting Bar -->
       <div class="filters-bar">
         <div class="form-group">
           <label>Filter UT-Daerah (UPBJJ)</label>
@@ -196,7 +183,6 @@
           </select>
         </div>
 
-        <!-- Dependent Filter Option: Only shows if UT-Daerah is selected -->
         <div class="form-group" v-if="filterUpbjj">
           <label>Filter Kategori</label>
           <select v-model="filterCategory" class="form-control">
@@ -234,7 +220,6 @@
         </div>
       </div>
 
-      <!-- Daftar Tabel Stok -->
       <div class="table-wrapper">
         <table>
           <thead>
@@ -282,7 +267,6 @@
     </div>
   </template>
 
-  <!-- Template for do-tracking component -->
   <template id="tpl-tracking">
     <div>
       <div class="panel" style="background: rgba(30, 41, 59, 0.45);">
@@ -394,7 +378,6 @@
     </div>
   </template>
 
-  <!-- Template for order-form component -->
   <template id="tpl-order">
     <div>
       <div class="panel" style="background: rgba(30, 41, 59, 0.45); max-width: 600px; margin: 0 auto;">
@@ -457,7 +440,6 @@
     </div>
   </template>
 
-  <!-- ==================== SCRIPTS ==================== -->
   <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
   <script src="js/services/api.js"></script>
   <script src="js/components/status-badge.js"></script>

@@ -9,7 +9,6 @@
       Tekan <code>Enter</code> untuk mencari, dan <code>Esc</code> untuk mereset.
     </p>
 
-    <!-- Search input with Keyboard events -->
     <div class="form-group search-input-wrapper">
       <input 
         type="text" 
@@ -25,7 +24,6 @@
       </span>
     </div>
 
-    <!-- Search Suggestions/Results List -->
     <div v-if="searchQuery.trim() && searchResults.length > 0" class="table-wrapper" style="margin-top: -0.75rem; margin-bottom: 1.5rem; max-height: 200px; border-color: var(--primary);">
       <table style="font-size: 0.9rem;">
         <tbody>
@@ -43,7 +41,6 @@
       ❌ Tidak ada hasil pencarian yang cocok.
     </div>
 
-    <!-- Tracking Detail Box -->
     <div v-if="selectedDo" class="detail-box">
       <div style="display: flex; justify-content: space-between; align-items: start; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1.25rem;">
         <div>
@@ -76,7 +73,6 @@
         </div>
       </div>
 
-      <!-- Add New Timeline Update Form -->
       <div style="margin-top: 2rem; border-top: 1px dashed var(--border-color); padding-top: 1.5rem;">
         <h4 style="font-size: 0.95rem; font-weight: 600; margin-bottom: 0.75rem;">➕ Tambah Riwayat Progress Pengiriman</h4>
         <div v-if="progressError" class="badge badge-danger" style="margin-bottom: 0.5rem; padding: 0.4rem 0.8rem;">
@@ -95,7 +91,6 @@
         </div>
       </div>
 
-      <!-- Timeline Logs -->
       <div style="margin-top: 2rem;">
         <h4 style="font-size: 0.95rem; font-weight: 600; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">📜 Riwayat Perjalanan Paket</h4>
         <div class="timeline">
