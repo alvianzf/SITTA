@@ -1,0 +1,113 @@
+<div>
+  <div class="panel" style="background: rgba(30, 41, 59, 0.45);">
+    <div class="panel-header" style="margin-bottom: 1rem;">
+      <h2>🔍 Pelacakan Pengiriman (Delivery Order)</h2>
+    </div>
+    
+    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
+      Masukkan Nomor DO (contoh: <code>DO2025-0001</code>) atau NIM Mahasiswa untuk melacak paket bahan ajar.
+      Tekan <code>Enter</code> untuk mencari, dan <code>Esc</code> untuk mereset.
+    </p>
+
+    <!-- Search input with Keyboard events -->
+    <div class="form-group search-input-wrapper">
+      <input 
+        type="text" 
+        v-model="searchQuery" 
+        class="form-control" 
+        placeholder="Cari Nomor DO atau NIM..."
+        @keyup.enter="submitSearch"
+        @keyup.esc="clearSearch"
+        style="padding-right: 2.5rem; font-size: 1.05rem;"
+      >
+      <span style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted);">
+        🔍
+      </span>
+    </div>
+
+    <!-- Search Suggestions/Results List -->
+    <div v-if="searchQuery.trim() && searchResults.length > 0" class="table-wrapper" style="margin-top: -0.75rem; margin-bottom: 1.5rem; max-height: 200px; border-color: var(--primary);">
+      <table style="font-size: 0.9rem;">
+        <tbody>
+          <tr v-for="item in searchResults" :key="item.id" @click="selectDo(item)" style="cursor: pointer;">
+            <td style="font-weight: 600; color: var(--primary);">{{ item.id }}</td>
+            <td>{{ item.nama }} (NIM: {{ item.nim }})</td>
+            <td>{{ item.ekspedisi }}</td>
+            <td style="text-align: right;"><span class="badge" :class="item.status.includes('Diterima') ? 'badge-success' : 'badge-warning'">{{ item.status }}</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div v-else-if="searchQuery.trim() && searchResults.length === 0" class="badge badge-danger" style="width: 100%; border-radius: 8px; justify-content: center; padding: 0.6rem; margin-bottom: 1.5rem;">
+      ❌ Tidak ada hasil pencarian yang cocok.
+    </div>
+
+    <!-- Tracking Detail Box -->
+    <div v-if="selectedDo" class="detail-box">
+      <div style="display: flex; justify-content: space-between; align-items: start; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1.25rem;">
+        <div>
+          <h3 style="font-size: 1.25rem; font-weight: 600; color: var(--primary);">{{ selectedDo.id }}</h3>
+          <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.2rem;">
+            Penerima: <strong>{{ selectedDo.nama }}</strong> (NIM: {{ selectedDo.nim }})
+          </p>
+        </div>
+        <span class="badge" :class="selectedDo.status.includes('Diterima') ? 'badge-success' : 'badge-warning'" style="font-size: 0.9rem; padding: 0.4rem 1rem;">
+          {{ selectedDo.status }}
+        </span>
+      </div>
+
+      <div class="detail-grid">
+        <div>
+          <span class="detail-label">Ekspedisi</span>
+          <div class="detail-val">📦 {{ selectedDo.ekspedisi }}</div>
+        </div>
+        <div>
+          <span class="detail-label">Tanggal Kirim</span>
+          <div class="detail-val">📅 {{ formatIndoDate(selectedDo.tanggalKirim) }}</div>
+        </div>
+        <div>
+          <span class="detail-label">Paket Bahan Ajar</span>
+          <div class="detail-val">🏷️ {{ selectedDo.paket }}</div>
+        </div>
+        <div>
+          <span class="detail-label">Total Biaya</span>
+          <div class="detail-val" style="color: var(--success); font-weight: 600;">{{ selectedDo.total | currency }}</div>
+        </div>
+      </div>
+
+      <!-- Add New Timeline Update Form -->
+      <div style="margin-top: 2rem; border-top: 1px dashed var(--border-color); padding-top: 1.5rem;">
+        <h4 style="font-size: 0.95rem; font-weight: 600; margin-bottom: 0.75rem;">➕ Tambah Riwayat Progress Pengiriman</h4>
+        <div v-if="progressError" class="badge badge-danger" style="margin-bottom: 0.5rem; padding: 0.4rem 0.8rem;">
+          {{ progressError }}
+        </div>
+        <div style="display: flex; gap: 0.75rem;">
+          <input 
+            type="text" 
+            v-model="newProgressDesc" 
+            class="form-control" 
+            placeholder="Masukkan status perjalanan terbaru..." 
+            style="flex: 1;"
+            @keyup.enter="addProgress"
+          >
+          <button class="btn-primary" @click="addProgress">Update Progress</button>
+        </div>
+      </div>
+
+      <!-- Timeline Logs -->
+      <div style="margin-top: 2rem;">
+        <h4 style="font-size: 0.95rem; font-weight: 600; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">📜 Riwayat Perjalanan Paket</h4>
+        <div class="timeline">
+          <div v-for="(log, idx) in selectedDo.perjalanan" :key="idx" class="timeline-item">
+            <div class="timeline-time">⏰ {{ log.waktu }}</div>
+            <div class="timeline-desc">{{ log.keterangan }}</div>
+          </div>
+          <div v-if="selectedDo.perjalanan.length === 0" style="color: var(--text-muted); font-size: 0.9rem; font-style: italic;">
+            Belum ada riwayat pengiriman.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
