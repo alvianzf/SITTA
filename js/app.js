@@ -1,4 +1,3 @@
-// LIVE CODING: Tulis Vue.filter('currency') dan Vue.filter('satuan') di sini
 
 new Vue({
   el: '#app',

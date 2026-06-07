@@ -23,14 +23,7 @@ Vue.component('order-form', {
     };
   },
   computed: {
-    selectedPaketDetails() {
-      if (!this.form.selectedPaketCode) return null;
-      return this.paket.find(p => p.kode === this.form.selectedPaketCode);
-    },
-
-    totalHarga() {
-      return this.selectedPaketDetails ? this.selectedPaketDetails.harga : 0;
-    }
+    // LIVE CODING: Tulis computed selectedPaketDetails dan totalHarga di sini
   },
   watch: {
     'form.selectedPaketCode'(newVal) {
