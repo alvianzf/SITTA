@@ -1,0 +1,162 @@
+<div>
+  <!-- Formulir Kecil untuk Input/Edit Data -->
+  <div class="panel" style="margin-bottom: 2rem; background: rgba(30, 41, 59, 0.45);">
+    <div class="panel-header">
+      <h2>{{ isEditMode ? '✏️ Edit Stok Bahan Ajar' : '➕ Tambah Stok Bahan Ajar' }}</h2>
+      <button v-if="isEditMode" class="btn-secondary" @click="cancelEdit">Batal Edit</button>
+    </div>
+    
+    <div v-if="formError" class="badge badge-danger" style="margin-bottom: 1rem; width: 100%; border-radius: 8px; justify-content: center; padding: 0.6rem;">
+      ⚠️ {{ formError }}
+    </div>
+
+    <!-- Keyup.enter triggers submitForm natively -->
+    <div class="filters-bar" style="grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); padding: 0; background: transparent; border: none; margin-bottom: 0;">
+      <div class="form-group">
+        <label>Kode MK</label>
+        <input type="text" v-model="form.kode" class="form-control" placeholder="EKMA4116" :disabled="isEditMode" @keyup.enter="submitForm">
+      </div>
+      <div class="form-group" style="grid-column: span 2;">
+        <label>Judul Mata Kuliah</label>
+        <input type="text" v-model="form.judul" class="form-control" placeholder="Pengantar Akuntansi" @keyup.enter="submitForm">
+      </div>
+      <div class="form-group">
+        <label>Kategori</label>
+        <select v-model="form.kategori" class="form-control" @keyup.enter="submitForm">
+          <option value="">-- Pilih --</option>
+          <option v-for="cat in categories" :key="cat" :value="cat">{{ cat }}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>UT-Daerah (UPBJJ)</label>
+        <select v-model="form.upbjj" class="form-control" @keyup.enter="submitForm">
+          <option value="">-- Pilih --</option>
+          <option v-for="upb in upbjjs" :key="upb" :value="upb">{{ upb }}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Lokasi Rak</label>
+        <input type="text" v-model="form.lokasiRak" class="form-control" placeholder="R1-A3" @keyup.enter="submitForm">
+      </div>
+      <div class="form-group">
+        <label>Harga (Rp)</label>
+        <input type="number" v-model.number="form.harga" class="form-control" placeholder="60000" @keyup.enter="submitForm">
+      </div>
+      <div class="form-group">
+        <label>Stok (Qty)</label>
+        <input type="number" v-model.number="form.qty" class="form-control" placeholder="10" @keyup.enter="submitForm">
+      </div>
+      <div class="form-group">
+        <label>Safety Stock</label>
+        <input type="number" v-model.number="form.safety" class="form-control" placeholder="15" @keyup.enter="submitForm">
+      </div>
+    </div>
+    
+    <div class="form-group" style="margin-top: 1rem;">
+      <label>Catatan (HTML Supported)</label>
+      <input type="text" v-model="form.catatanHTML" class="form-control" placeholder="<em>Edisi terbaru</em>" @keyup.enter="submitForm">
+    </div>
+    
+    <div style="margin-top: 1.25rem; text-align: right;">
+      <button class="btn-primary" @click="submitForm">
+        {{ isEditMode ? 'Simpan Perubahan' : 'Tambah ke Daftar' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Filters & Sorting Bar -->
+  <div class="filters-bar">
+    <div class="form-group">
+      <label>Filter UT-Daerah (UPBJJ)</label>
+      <select v-model="filterUpbjj" class="form-control">
+        <option value="">Semua Daerah</option>
+        <option v-for="upb in upbjjs" :key="upb" :value="upb">{{ upb }}</option>
+      </select>
+    </div>
+
+    <!-- Dependent Filter Option: Only shows if UT-Daerah is selected -->
+    <div class="form-group" v-if="filterUpbjj">
+      <label>Filter Kategori</label>
+      <select v-model="filterCategory" class="form-control">
+        <option value="">Semua Kategori</option>
+        <option v-for="cat in categories" :key="cat" :value="cat">{{ cat }}</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Urutkan Berdasarkan</label>
+      <select v-model="sortBy" class="form-control">
+        <option value="judul">Judul MK</option>
+        <option value="qty">Jumlah Stok</option>
+        <option value="harga">Harga</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Arah Urutan</label>
+      <select v-model="sortOrder" class="form-control">
+        <option value="asc">Ascending (A-Z / Terendah)</option>
+        <option value="desc">Descending (Z-A / Tertinggi)</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="checkbox-group">
+        <input type="checkbox" v-model="filterReorder">
+        Butuh Reorder (qty < safety)
+      </label>
+    </div>
+
+    <div>
+      <button class="btn-secondary" style="width: 100%;" @click="resetFilters">Reset Filter</button>
+    </div>
+  </div>
+
+  <!-- Daftar Tabel Stok -->
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Kode</th>
+          <th>Judul Mata Kuliah</th>
+          <th>Kategori</th>
+          <th>UT-Daerah</th>
+          <th>Lokasi Rak</th>
+          <th>Harga</th>
+          <th>Stok Qty</th>
+          <th>Safety Qty</th>
+          <th>Status</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="item in filteredAndSortedItems" :key="item.kode">
+          <td style="font-weight: 600; color: var(--primary);">{{ item.kode }}</td>
+          <td>{{ item.judul }}</td>
+          <td>{{ item.kategori }}</td>
+          <td>{{ item.upbjj }}</td>
+          <td><code>{{ item.lokasiRak }}</code></td>
+          <!-- Applying custom filters -->
+          <td>{{ item.harga | currency }}</td>
+          <td>{{ item.qty | satuan }}</td>
+          <td>{{ item.safety | satuan }}</td>
+          <td>
+            <!-- Hover status badge containing the notes -->
+            <status-badge :qty="item.qty" :safety="item.safety" :catatan="item.catatanHTML"></status-badge>
+          </td>
+          <td>
+            <div class="actions-cell">
+              <button class="btn-edit" @click="editItem(item)">✏️ Edit</button>
+              <button class="btn-danger" @click="deleteItem(item)">🗑️ Hapus</button>
+            </div>
+          </td>
+        </tr>
+        <tr v-if="filteredAndSortedItems.length === 0">
+          <td colspan="10" style="text-align: center; color: var(--text-muted); padding: 3rem;">
+            Tidak ada data stok yang cocok dengan kriteria filter.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
