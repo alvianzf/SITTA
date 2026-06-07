@@ -1,0 +1,12 @@
+<div class="status-container">
+  <span v-if="qty === 0" class="badge badge-danger">
+    <span>🚫 Kosong</span>
+  </span>
+  <span v-else-if="qty < safety" class="badge badge-warning">
+    <span>⚠️ Menipis</span>
+  </span>
+  <span v-else class="badge badge-success">
+    <span>✅ Aman</span>
+  </span>
+  <div v-if="catatan" class="status-tooltip" v-html="catatan"></div>
+</div>
