@@ -1,4 +1,14 @@
 
+Vue.filter('currency', function(value) {
+  if (value === undefined) return '';
+  return new Intl.NumberFormat('id-ID', { 
+    style: 'currency', 
+    currency: 'IDR',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0
+  }).format(value);
+});
+
 new Vue({
   el: '#app',
   data() {
@@ -101,4 +111,10 @@ new Vue({
       }
     }
   }
+});
+
+
+Vue.filter('satuan', function(value) {
+  if (value === undefined || value === null) return '';
+  return `${value} buah`;
 });

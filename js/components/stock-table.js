@@ -73,8 +73,14 @@ Vue.component('ba-stock-table', {
     }
   },
   watch: {
-    // LIVE CODING: Tulis watcher filterUpbjj di sini
+    // TODO HERE
+    filterUpbjj(newVal) {
+      if (!newVal) {
+        this.filterCategory = '';
+      }
+    }
   },
+
   methods: {
     editItem(item) {
       this.isEditMode = true;

@@ -1,5 +1,5 @@
 <div>
-  <div class="panel" style="margin-bottom: 2rem; background: rgba(30, 41, 59, 0.45);">
+  <div class="panel" style="margin-bottom: 2rem;">
     <div class="panel-header">
       <h2>{{ isEditMode ? '✏️ Edit Stok Bahan Ajar' : '➕ Tambah Stok Bahan Ajar' }}</h2>
       <button v-if="isEditMode" class="btn-secondary" @click="cancelEdit">Batal Edit</button>
@@ -125,8 +125,8 @@
         </tr>
       </thead>
       <tbody>
-        <!-- LIVE CODING: Tulis tr v-for di bawah ini -->
-        <tr>
+        <!-- TODO HERE -->
+        <tr v-for="item in filteredAndSortedItems" :key="item.kode">
           <td style="font-weight: 600; color: var(--primary);">{{ item.kode }}</td>
           <td>{{ item.judul }}</td>
           <td>{{ item.kategori }}</td>
@@ -136,7 +136,8 @@
           <td>{{ item.qty | satuan }}</td>
           <td>{{ item.safety | satuan }}</td>
           <td>
-            <!-- LIVE CODING: Panggil komponen status-badge di sini -->
+            <!-- TODO HERE -->
+             <status-badge :qty="item.qty" :safety="item.safety" :catatan="item.catatanHTML"></status-badge>
           </td>
           <td>
             <div class="actions-cell">

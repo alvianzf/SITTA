@@ -1,6 +1,4 @@
 #!/bin/bash
-# Script to install dependencies for SITTA Bahan Ajar UT project
-
 echo "Installing project dependencies..."
 npm install
 
